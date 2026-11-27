@@ -1,7 +1,7 @@
 ## Woche 1
 *[29. Oktober - 5. November]*
 
-**29. Oktober [Meeting mit Johannes]:**
+**29. Oktober [1. Meeting mit Johannes]:**
 ich habe konzeptionell Leaky Integrate and Fire Modul vorgestellt. Grob: 
 ```
 V_mem (t+1) = V_mem * Zerfallskonstante + I_ext*
@@ -129,5 +129,33 @@ Als Ergebnis habe ich 40 bekommen.
 https://stitt-hub.com/crafting-clean-reset-logic/
 
 ## Woche 3
-*[13. November - 18. November]*
-Ich habe Synapsenmodul geschrieben, mit Testbench getestet. LIF auf CUBA LIF (exponentieller Zerfall) erweitert. Timing Probleme.. WNS -0.049 und TNS -0.197
+*[13. November - 19. November]*
+- [x] Leaky Integrate and Fire Modul (LIF) mit **exponentieller** Synapse (CUBA LIF) geschrieben 
+- [x] Bitgenaues Python Modell von LIF CUBA 
++ [x] LIF CUBA Testbench. Funktioniert.
+
+TODO: Timing Probleme bei CUBA LIF:
+- WNS -0.049
+- TNS -0.197
+
+**19. Oktober [2. Meeting mit Johannes]:**
+
+TODO's bis zum naechsten Meeting:
+- [ ] Timing Problem in CUBA LIF Modul loesen: 
+Worst Negative Slack: -0.049, 
+Total negative Slack -0.197
+*(an welcher Stelle entsteht das? ist das eine valide Option einen kleineren Talt zu benutzen? Wenn ich dieses SNN mit echten neuronalen Daten benutzen will, ist 100MHz sowieso unnoetig schnell)*
+timing.xdc die ich verwendet habe:
+```
+create_clock -period 10  -name clk [get_ports clk]
+```
+ - [ ] Worst Path in Vivado anschauen (`report_timing_summary`)
+ ------------------------------------------------------------
+- [ ] Testbench fuer snn_layer.sv + bitgenaue Python version dazu, um zu validieren, dass Synapse + Neuron richtig implementiert worden sind
+ - [ ] Selbstpruefende Testbench (`assert` statt manuelle Vegleich waere nice)
+  ------------------------------------------------------------
+- [ ]  Python Golden Model: nach Masquelier Paper 2008: NUR PYTHON
+1. ein 2000 ZU 1 Netz mit STDP trainieren (wie im Paper), float Variante
+2. das selbe in Fixpoint
+3. (Fixed weights, inference auf FPGA (wobei..davor sollte AXI Stream stehen, um 2000 Datenpunkte zu streamen, vllt ist das eher ein TODO fuer uebernaechstes Meeting)
+- [ ]  Wenn die Zeit bleibt: AXI Stream

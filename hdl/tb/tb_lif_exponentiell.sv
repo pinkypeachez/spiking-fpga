@@ -73,7 +73,7 @@ module testbench;
             inject_current(OVERFLOW_DOWN, -600);
             
             inject_current(OVERFLOW_DOWN, -32600);
-            check_vmem("Overflow down: ", 19309);  // GAR KEIN OVERFLOW EIGENTLICH
+            check_vmem("Overflow down: ", -19309);  // GAR KEIN OVERFLOW EIGENTLICH
             
             @(posedge clk);
             @(negedge clk);

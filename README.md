@@ -1,0 +1,34 @@
+### Welcome to my journey in learning about Spiking Neural Networks and implementing them on FPGA!
+------------------
+This is a self-chosen university project running from November 2026 to March 2027.
+
+In this time I would like to accomplish following goals:
+
+> All 3 steps will be implemented in **Python** (float and fixpoint) and then in 
+> **SystemVerilog** and tested on the **FPGA** with the same data.
+
+**MUST** (core goals):
+1. first, implement an **inference-only SNN** on a synthetic dataset from Masquelier Paper (2008)*, with 2000 to 1 Architecture using CUBA LIF neuron (exp synapse)
+
+   I chose this synthetic data because of known ground truth: I know exactly where the pattern is and it lets me measure success (hits, false alarms, latency) and directly see whether my learning works
+
+2. second, implement **Pair Based STDP** with reduced symmetric nearest-neighbor spike pairing (because it's the type of pairing used in the Paper) for **on-device** learning
+
+*Since debugging on FPGA can take much more time than planned, I have split the goals into core goals and a stretch goal*
+
+**SHOULD** (stretch goal):
+
+3. third, extend the project with further features from Masquelier Paper of 2009** -  **winner-take-all (WTA) and lateral inhibition** and extend the Architecture to 2000 to 3 
+
+#### References:
+
+*Masquelier T, Guyonneau R, Thorpe SJ (2008) Spike Timing Dependent Plasticity Finds the Start of Repeating Patterns in Continuous Spike Trains. PLoS ONE 3(1): e1377. 
+
+**Masquelier T, Guyonneau R, Thorpe SJ. Competitive STDP-based spike pattern learning. Neural Comput. 2009 May;21(5):1259-76. doi: 10.1162/neco.2008.06-08-804. PMID: 19718815.
+
+--------------------------
+
+### Tracking my progress (presentations from meetings):
+1. Meeting: 19. November 2026 
+![meeting1](./project_diary/meetings/meeting1.gif)
+Presentation in .pdf [hier ](./project_diary/meetings/meeting1.pdf) 
