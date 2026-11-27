@@ -19,16 +19,25 @@ In this time I would like to accomplish following goals:
 **SHOULD** (stretch goal):
 
 3. third, extend the project with further features from Masquelier Paper of 2009** -  **winner-take-all (WTA) and lateral inhibition** and extend the Architecture to 2000 to 3 
-
-#### References:
+<details>
+   <summary><b>References</b></summary>
 
 *Masquelier T, Guyonneau R, Thorpe SJ (2008) Spike Timing Dependent Plasticity Finds the Start of Repeating Patterns in Continuous Spike Trains. PLoS ONE 3(1): e1377. 
 
 **Masquelier T, Guyonneau R, Thorpe SJ. Competitive STDP-based spike pattern learning. Neural Comput. 2009 May;21(5):1259-76. doi: 10.1162/neco.2008.06-08-804. PMID: 19718815.
+</details>
 
---------------------------
 
 ### Tracking my progress (presentations from meetings):
-1. Meeting: 19. November 2026 
-![meeting1](./project_diary/meetings/meeting1.gif)
-Presentation in .pdf [hier ](./project_diary/meetings/meeting1.pdf) 
+
+<summary><b>1. Meeting: 19. November 2026</b></summary>
+
+<br>
+
+<a href="./project_diary/meetings/meeting1.pdf">
+  <img src="./project_diary/meetings/meeting1.gif" alt="Meeting Slides" width="400">
+</a>
+
+[Presentation in .pdf](./project_diary/meetings/meeting1.pdf)
+
+
