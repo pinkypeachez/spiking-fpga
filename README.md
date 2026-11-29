@@ -41,3 +41,22 @@ In this time I would like to accomplish following goals:
 [Presentation in .pdf](./project_diary/meetings/meeting1.pdf)
 
 
+### Roadmap:
+#### Phase 1: 4-to-1 prototype 
+- [X]  RTL building blocks in SystemVerilog: LIF Neuron + synapse + top layer (test on 4 to 1 Architecture,preliminary bitwidths from papers, update after finalized fixed point model)
+- [X]  Verification of previous TODO (SystemVerilog Testbench +  bit-exact comparison against fixpoint python version, 4 to 1 Architecture)
+
+#### Phase 2: Implementing Python Golden Model following Masquelier et al 2008 (2000-to-1 architecture)
+- [X]  Python Golden Model (float)
+- [ ]  Python Golden Model (fixed point): quantize the float model + define bit widths for futher RTL implementation
+
+#### Phase 3: scale to 2000-to-1 on FPGA (inference only) 
+- [ ] Adapt RTL to final design (bitwidths from frozen fixed point model) 
+- [ ] Refactor the synapse core for 2000 neuron inputs + AXI Stream
+- [ ] Time Muliplexed Core (?)
+- [ ] Inference only run on FPGA with the same data as the Python model
+
+#### Phase 4: on device STDP learning
+- [ ] RTL implementation of pair-based STDP
+
+*End of MUST goals*

@@ -2,12 +2,12 @@
 *[29. Oktober - 5. November]*
 
 **29. Oktober [1. Meeting mit Johannes]:**
-ich habe konzeptionell Leaky Integrate and Fire Modul vorgestellt. Grob: 
+ich habe konzeptionell ein Leaky Integrate and Fire Modul (mit **Delta** Synapse) vorgestellt. Grob: 
 ```
-V_mem (t+1) = V_mem * Zerfallskonstante + I_ext*
-V_mem (t+1) > V_threshold?
-  - JA: V_mem = 0, Spike = 1
-  - NEIN: V_mem = V_mem, Spike = 0
+V_mem(t) = V_mem (t-1) * Zerfallskonstante + I_ext(t)*
+V_mem(t) > V_threshold?
+  - JA: V_mem(t)  = 0, Spike = 1
+  - NEIN: Spike = 0
 
 *I_ext wird in einem anderen Modul berechnet, erstmal irrelevant, wo die Daten herkommen.
 ```
