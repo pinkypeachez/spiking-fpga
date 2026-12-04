@@ -30,7 +30,8 @@ In this time I would like to accomplish following goals:
 
 ### Tracking my progress (presentations from meetings):
 
-<summary><b>1. Meeting: 19. November 2026</b></summary>
+<details>
+   <summary><b>1. Meeting: 19. November 2026</b></summary>
 
 <br>
 
@@ -39,6 +40,7 @@ In this time I would like to accomplish following goals:
 </a>
 
 [Presentation in .pdf](./project_diary/meetings/meeting1.pdf)
+</details>
 
 
 <summary><b>2. Meeting: 3. Dezember 2026</b></summary>
