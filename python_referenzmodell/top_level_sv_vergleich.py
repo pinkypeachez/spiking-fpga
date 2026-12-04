@@ -98,7 +98,7 @@ class LIF():
         intern_spike = int(v_next >= self.v_th)
 
         #Werte VOR der Taktflanke 
-        log = dict(i_next=i_next, v_decayed=v_decayed,
+        log = dict(i_decayed=i_decayed, i_next=i_next, v_decayed=v_decayed,
                    v_next=v_next, i_syn=self.i_syn, v_mem=self.v_mem,
                    spike=self.spike)
 

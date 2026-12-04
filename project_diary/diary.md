@@ -151,11 +151,59 @@ create_clock -period 10  -name clk [get_ports clk]
 ```
  - [ ] Worst Path in Vivado anschauen (`report_timing_summary`)
  ------------------------------------------------------------
-- [ ] Testbench fuer snn_layer.sv + bitgenaue Python version dazu, um zu validieren, dass Synapse + Neuron richtig implementiert worden sind
+- [x] Testbench fuer snn_layer.sv + bitgenaue Python version dazu, um zu validieren, dass Synapse + Neuron richtig implementiert worden sind
  - [ ] Selbstpruefende Testbench (`assert` statt manuelle Vegleich waere nice)
   ------------------------------------------------------------
-- [ ]  Python Golden Model: nach Masquelier Paper 2008: NUR PYTHON
+- [x] Python Golden Model: nach Masquelier Paper 2008: NUR PYTHON
 1. ein 2000 ZU 1 Netz mit STDP trainieren (wie im Paper), float Variante
 2. das selbe in Fixpoint
 3. (Fixed weights, inference auf FPGA (wobei..davor sollte AXI Stream stehen, um 2000 Datenpunkte zu streamen, vllt ist das eher ein TODO fuer uebernaechstes Meeting)
 - [ ]  Wenn die Zeit bleibt: AXI Stream
+
+
+## Woche 4
+### Top-Layer-Testbench
+Ich habe Top Layer Testbench geschrieben. [SystemVerilog](../hdl/tb/tb_snn_layer.sv) & [Python Fixpoint](../python_referenzmodell/top_level_sv_vergleich.py)
+Die Werte stimmen ueberein. Ich war faul einen vernuenftigen automatischen Testbench zu schreiben.. TODO!!!!!!!!!
+
+Ansonsten habe ich Masquelier et al Paper von 2008 in Python implementiert. 
+
+**30.11.2026**
+
+Ich habe gerade Python Float Variante von Masquelier Paper 2008 fertig, 2000-zu-1 Architektur. Das LIF Neuron erkennt das Pattern.
+Ich habe mit STDP trainierte Gewichte in .npy exportiert.
+Dann wollte ich inference-only ausprobieren - Neuron soll das selbe Pattern in anderen zufaellig generierten Daten erkennen (dieselbe Statistik wie Pattern!). 
+
+**Inference-only-Test:** ich habe STDP Teil aus der Schleife entfernt, um die Performance mit gefrorenen Gewichten zu testen
+**Beobachtung:**
+
+Mit demselben Seed und derselben SIM_TIME - Volltreffer.
+Wenn ich SIM_TIME auch minimal veraendere - keine Spikes. ABER WARUM?
+
+Es lag daran, dass wenn ich SIM_TIME aendere, aendere ich auch den Pattern Bin. 
+```python
+n_bins = SIM_TIME // PATTERN_L
+n_pattern_bins = int(n_bins * PATTERN_FRACTION)
+chosen_bin_with_pattern = int(rng.integers(n_bins))  # <---- der schuldige
+```
+
+STDP hat die Gewichte fuer *ein* Pattern gelernt, im Test wurde ein anderes praesentiert...logisch, dass die Performance am Boden ist
+
+**Fix:** Ich ziehe den Pattern nicht mehr zufaellig, sondern nehme immer den festen bin.
+```python
+#FIX2:
+n_bins = SIM_TIME // PATTERN_L
+n_pattern_bins = int(n_bins * PATTERN_FRACTION)
+chosen_bin_with_pattern = 10 #FIX2: siehe diary.md FIX2
+pattern = data[: N_PRE_PATTERN, chosen_bin_with_pattern * PATTERN_L:(chosen_bin_with_pattern + 1) * PATTERN_L].copy()
+```
+Jetzt ist Pattern nicht mehr von SIM_TIME abhaengig. (? lasse ich das so ? wirkt unsauber.)
+
+**3. Dezember [3. Meeting mit Johannes]:**
+- spannende Diskussion ueber arithmetische Ops mit Two's Complement in Fixed-Point-Format. 
+- habe bei mir ein paar Verstaendnisluecken entdeckt - NACHSTUDIEREN!
+
+**TODOs:**
+ - [ ] Masquelier et al 2008 Paper in Fixed-Point implementieren.
+ - [ ] Implementierung fuer die unterschiedliche Gewicht/ Membranpotential/ Strom Bitbreiten, Vergleich der Performance
+ Das Ziel: mich auf die Bitbreiten festlegen, um FPGA Module dementsprechend anzupassen & sie fuer inference-only FPGA run vorzubereiten 

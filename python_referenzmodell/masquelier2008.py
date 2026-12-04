@@ -1,7 +1,8 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-rng = np.random.default_rng(seed=0)
+seed =0
+rng = np.random.default_rng(seed)
 
 #------------------------------------------ Simulation (Parameter kommen aus dem Paper, Seite 8 Abschnitt "Poisson spike trains")
 DT = 1e-3 #1ms timestep
@@ -44,7 +45,7 @@ for t in range(SIM_TIME):
 #pattern waehlen und einfuegen
 n_bins = SIM_TIME // PATTERN_L
 n_pattern_bins = int(n_bins * PATTERN_FRACTION)
-chosen_bin_with_pattern = int(rng.integers(n_bins)) 
+chosen_bin_with_pattern = 10 #FIX2: siehe Erklaerung in diary.md unter "FIX2"
 pattern = data[: N_PRE_PATTERN, chosen_bin_with_pattern * PATTERN_L:(chosen_bin_with_pattern + 1) * PATTERN_L].copy()
 
 chosen = {chosen_bin_with_pattern}
@@ -111,7 +112,7 @@ for _ in range(100):
     i_k *= decay_syn
     peak = max(peak, v_k)
 K_EPSP = 1.0 / peak
-print(K_EPSP)
+
 threshold = 500.0 #wie im Paper
 scaled_threshold = threshold / K_EPSP
 
@@ -227,3 +228,6 @@ axs[2].set_ylabel("final weights")
 plt.tight_layout()
 plt.show()
 fig.savefig("masquelier2008-results.png")
+
+#gewichte freezen 
+np.save(f"weights_float_{seed}.npy", weights)

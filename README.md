@@ -41,6 +41,16 @@ In this time I would like to accomplish following goals:
 [Presentation in .pdf](./project_diary/meetings/meeting1.pdf)
 
 
+<summary><b>2. Meeting: 3. Dezember 2026</b></summary>
+
+<br>
+
+<a href="./project_diary/meetings/meeting2.pdf">
+  <img src="./project_diary/meetings/meeting2.gif" alt="Meeting Slides" width="400">
+</a>
+
+[Presentation in .pdf](./project_diary/meetings/meeting2.pdf)
+
 ### Roadmap:
 #### Phase 1: 4-to-1 prototype 
 - [X]  RTL building blocks in SystemVerilog: LIF Neuron + synapse + top layer (test on 4 to 1 Architecture,preliminary bitwidths from papers, update after finalized fixed point model)
