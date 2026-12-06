@@ -228,6 +228,3 @@ axs[2].set_ylabel("final weights")
 plt.tight_layout()
 plt.show()
 fig.savefig("masquelier2008-results.png")
-
-#gewichte freezen 
-np.save(f"weights_float_{seed}.npy", weights)

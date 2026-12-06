@@ -207,3 +207,5 @@ Jetzt ist Pattern nicht mehr von SIM_TIME abhaengig. (? lasse ich das so ? wirkt
  - [ ] Masquelier et al 2008 Paper in Fixed-Point implementieren.
  - [ ] Implementierung fuer die unterschiedliche Gewicht/ Membranpotential/ Strom Bitbreiten, Vergleich der Performance
  Das Ziel: mich auf die Bitbreiten festlegen, um FPGA Module dementsprechend anzupassen & sie fuer inference-only FPGA run vorzubereiten 
+
+## Woche 4
