@@ -4,10 +4,10 @@ import sys
 import numpy as np
 from pathlib import Path
 
-from configs import DatasetConf, SNNConf
-from dataset_generation import generate_dataset
-from snn_dynamics import run_simulation
-from analysis import hit_rate
+from common.configs import DatasetConf, SNNConf
+from common.dataset_generation import generate_dataset
+from common.analysis import hit_rate
+from float_implementation.snn_dynamics import run_simulation
 
 
 def parse_args():
@@ -31,7 +31,7 @@ def parse_args():
 
 def main():
     args = parse_args()
-    print(f"Starting with {args}")
+    print(f"Starting script with: {args}")
     learn = args.mode == "stdp"
 
     data_conf = DatasetConf()

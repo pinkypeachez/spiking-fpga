@@ -2,9 +2,9 @@
 
 import math
 import numpy as np
-from configs import DatasetConf, SNNConf
-from snn_dynamics import run_simulation, normalization, run_sim_fixp
-from dataset_generation import generate_dataset
+from python_referenzmodell.common.configs import DatasetConf, SNNConf
+from python_referenzmodell.float_implementation.snn_dynamics import run_simulation, normalization, run_sim_fixp
+from python_referenzmodell.common.dataset_generation import generate_dataset
 
 # Constraints:
 # 1. Threshold muss mit demselben Skalierungsfaktor wie Gewicht skaliert werden

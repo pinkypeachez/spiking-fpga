@@ -60,7 +60,7 @@ In this time I would like to accomplish following goals:
 
 #### Phase 2: Implementing Python Golden Model following Masquelier et al 2008 (2000-to-1 architecture)
 - [X]  Python Golden Model (float)
-- [ ]  Python Golden Model (fixed point): quantize the float model + define bit widths for futher RTL implementation
+- [X]  Python Golden Model (fixed point): quantize the float model + define bit widths for futher RTL implementation
 
 #### Phase 3: scale to 2000-to-1 on FPGA (inference only) 
 - [ ] Adapt RTL to final design (bitwidths from frozen fixed point model) 

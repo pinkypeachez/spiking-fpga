@@ -59,7 +59,7 @@ def run_simulation(snn_conf, data_conf, data, weights, learn):
             if learn:
                 # --LTP: Welche PREs haben NACH dem letzten feuern des POSTs gefeuert?
                 # in anderen Worten, welche "neue" PREs waren noch nicht in LTP beteiligt? 
-                ltp_idx = (post_last_spike - pre_last_spike) < 0 #aka LTP Maske
+                ltp_idx = pre_last_spike > post_last_spike #aka LTP Maske
                 post_last_spike = t
 
                 # aufteilen: PRE war vor POST (delta_t > 0) / IM SELBEN Schritt (delta_t = 0) -- sonst hat SNN nichts gelernt

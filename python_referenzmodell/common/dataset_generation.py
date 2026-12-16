@@ -62,6 +62,6 @@ def generate_dataset(conf, seed):
     for bin in pattern_bins:
         pattern_latency[bin*conf.PATTERN_L : bin*conf.PATTERN_L + conf.PATTERN_L] = np.arange(conf.PATTERN_L)
 
-    print(f"mean firing rate: {data.mean() / conf.DT * 1e-3:.1f} Hz (Paper 64 Hz)")
-    print(f"{len(pattern_bins)} von {n_bins} Bins enthalten das Pattern")
+    #print(f"mean firing rate: {data.mean() / conf.DT * 1e-3:.1f} Hz (Paper 64 Hz)")
+    #print(f"{len(pattern_bins)} von {n_bins} Bins enthalten das Pattern")
     return data, pattern_latency, pattern_bins

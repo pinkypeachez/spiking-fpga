@@ -1,10 +1,10 @@
 import numpy as np
 import math 
 
-from fpga_validation import LIF, sat_limits
-from configs import DatasetConf, SNNConf
-from dataset_generation import generate_dataset
-from snn_dynamics import normalization
+from common.configs import DatasetConf, SNNConf
+from common.dataset_generation import generate_dataset
+from float_implementation.snn_dynamics import normalization
+from fixpoint_implementation.fpga_validation import LIF, sat_limits
 
 """Constraints & Beobachtungen:
  1. Threshold muss mit demselben Skalierungsfaktor wie Gewicht skaliert werden
