@@ -2,7 +2,8 @@
 
 import math
 import numpy as np
-from configs import DatasetConf, SNNConf, generate_dataset, normalization
+from configs import DatasetConf, SNNConf
+from snn_dynamics import run_simulation, normalization, run_sim_fixp
 from dataset_generation import generate_dataset
 
 # Constraints:
@@ -32,14 +33,16 @@ if __name__ == "__main__":
     data,pattern_latency, pattern_bins = generate_dataset(data_conf, 0)
 
     # Bitbreite der Gewichte ist der Starting Point
-    W_W = 8
+    W_W = 4
 
     # Berechne Skalierungsfaktor relativ zu range der Gewichte [0,1]
     scale_factor = f_scale_factor(W_W, snn_conf.W_MIN, snn_conf.W_MAX)
 
     #Skaliere Threshold mit dem Skalierungsfaktor
     v_th_scaled = snn_conf.THRESHOLD * scale_factor
+    object.__setattr__(snn_conf, "THRESHOLD", v_th_scaled)
 
+                       
     #Welche Bitbreite muss Vmem sein damit Threshold da reinpasst?
     V_W = next_bitwidth(v_th_scaled)
     I_W = next_bitwidth(v_th_scaled) # DAS IST IRGENDWIE DUMM!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -49,9 +52,14 @@ if __name__ == "__main__":
     weights *= scale_factor
     weights = np.ceil(weights)
 
+   # post_times, _ = run_simulation(snn_conf, data_conf, data, weights, learn=False)
+   # das macht keinen Sinn wegen skalierten threshold
+    post_times, _ = run_sim_fixp(snn_conf, data_conf, data, weights, learn=False)
+
+
+    """
     v_mem = 0
     i_syn = 0
-
     # weights = np.full(data_conf.N_PRE, fill_value=snn_conf.W_INIT) WERDEN EINGEFROREN UEBERGEBEN
     decay_mem = np.exp(-data_conf.DT / snn_conf.TAU_MEM)
     decay_syn = np.exp(-data_conf.DT / snn_conf.TAU_SYN)
@@ -85,8 +93,7 @@ if __name__ == "__main__":
         else:
             # Neuron kann in diesem Zeitschritt nicht spiken, refractory fuer den naechsten Schritt zuruecksetzen
             refractory = False
-  
-
+    """
     post_times = np.array(post_times, dtype=int)
     lat_pattern_start = pattern_latency[post_times]
     print(f"\n {len(post_times)} POST Spikes insgesamt: ")

@@ -50,7 +50,7 @@ module lif_neuron
     // Neuron Dynamics (State Variables Updates)
     always_comb begin
       // 1. State Variable: Current: exp Zerfall
-      i_decayed =  i_syn - (i_syn >>> I_DECAY_SHIFT_1) -  (i_syn >>> I_DECAY_SHIFT_2) - (i_syn >>> I_DECAY_SHIFT_3);
+      i_decayed =  (i_syn >>> I_DECAY_SHIFT_1) + (i_syn >>> I_DECAY_SHIFT_2) + (i_syn >>> I_DECAY_SHIFT_3);
       i_next = input_current + i_decayed;
        
        // Saettigung bei Overflow 

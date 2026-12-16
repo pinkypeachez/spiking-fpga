@@ -3,35 +3,20 @@ import numpy as np
 # =====================================================================
 # GOLDEN MODEL (bitgenau zu SystemVerilog)
 #
-# Hinweis!!! Dieses Modell ist absichtlich NICHT elegant/vektorisiert!!!
+# Hinweis!!! Dieses Modell ist absichtlich NICHT elegant!!!
 # Es bildet die .sv FPGA Implementierug 1 zu 1 nach (gleiche Schleifen,
-# Zwischenvariablen, shifts), damit testbench Simulationswerte exakt verglichen werden koennen.
-# Eine schnellere/bessere python Implementierung wuerde das Bit-Verhalten (Rundung, Saettigung)
-# nicht exakt reproduzieren.
+# Zwischenvariablen, shifts), damit testbench Simulationswerte exakt verglichen 
+# & Bit-Verhalten (Rundung, Saettigung) exakt reproduziert werden koennen
 # =====================================================================
 
 
-N_PRE, N_POST = 3, 1
-# die Werte sind zwar in Fixpoint (Qint.frac) Format (inkl Vorzeichenbit), aber hardware rechnet
-# intern wie mit normalen signed ints,  Kommastelle ist nur Konvention
-V_W, V_FRAC = 18, 10
-I_W, I_FRAC = 18, 10
-W_W, W_FRAC = 8, 7
-#V_TH_RAW = 1 << V_FRAC   # das waere korrekt 1.0 in Fixed Point, aber die Dynamik ist langweilig
-#da LIF Neuron mit dieser Schwelle schon im naechsten Zeitschritt feuert, deswegen checke ich Neuron Dynamik
-# mit Groesseren Threshold, zB 1 << 14 (UEBERGANGSLOESUNG!!!!!!!)
-V_TH_RAW = 1 << 14
-
-def sat_limits(width):
-    """Zweierkomplement Grenzen: MAX = 2^(w-1)-1, MIN = -2^(w-1)"""
-    return 2**(width - 1) - 1, -(2**(width - 1))
-
-#die Werte sind zwar in Fixpoint (Qint.frac) Format, aber Hardware behandelt sie bei zB Addition wie int
-I_MAX, I_MIN = sat_limits(I_W)
-WEIGHT_MAX = 2**(W_W-1)-1
-
-FORMAT_SHIFT = I_FRAC - W_FRAC # Ausrichtung von Q.1.7 auf Q8.10
-
+def sat_limits(n, signed):
+    if signed:
+        MIN = -2**(n-1)
+        MAX = 2**(n-1)-1
+    else:
+        MIN, MAX = 0, 2**n-1
+    return MIN, MAX
 
 # synapse als funktion implementiert, da rein kombinatorische logik
 def synapse(bitvector, weight_matrix):
@@ -52,9 +37,8 @@ def synapse(bitvector, weight_matrix):
 # LIF neuron ist als Klasse implementiert, weil Neuron Zustaende in Registern haelt 
 # update() entspricht EINEM Taktzyklus!
 class LIF():
-    def __init__(self, V_W, I_W, v_th_raw):
-        self.V_MAX, self.V_MIN = sat_limits(V_W)
-        self.I_MAX, self.I_MIN = sat_limits(I_W)
+    def __init__(self, V_W, V_SIGNED, I_W, I_SIGNED, v_th_raw):
+        self.V_MIN, self.V_MAX = sat_limits(V_W, V_SIGNED)
 
         self.v_th = v_th_raw
         self.v_reset = 0
@@ -80,15 +64,15 @@ class LIF():
             else: self.intern_spike = 0
 
 # update() entspriht einem Takt
-    def update(self, input_current):
+    def update(self, input_current, I_MIN, I_MAX, detailed_output = True):
         
 
         # kombinatorischer Teil (always_comb)
         # >> auf python ints ist arithmetisch (Vorzeichen bleibt), entspricht  >>> in .sv
-        i_decayed = self.i_syn - (self.i_syn >> self.i_decay_shift_1) - (self.i_syn >> self.i_decay_shift_2) - (self.i_syn >> self.i_decay_shift_3) 
+        i_decayed = (self.i_syn >> self.i_decay_shift_1) + (self.i_syn >> self.i_decay_shift_2) + (self.i_syn >> self.i_decay_shift_3) 
 
         i_next = input_current + i_decayed
-        i_next = max(self.I_MIN, min(self.I_MAX, i_next)) #Saettigung
+        i_next = max(I_MIN, min(I_MAX, i_next)) #Saettigung
 
         v_decayed = self.v_mem - (self.v_mem >> self.v_decay_shift_1) - (self.v_mem >> self.v_decay_shift_2)
 
@@ -106,16 +90,37 @@ class LIF():
         self.i_syn = i_next
         self.v_mem = self.v_reset if intern_spike else v_next
         self.spike = intern_spike
-        return log    
 
-# SIMULATION
-SIM_LEN = 20
+        if detailed_output: # alle state variables states werden zurueckgegeben
+           return log
+        else: return self.spike  # es wird nur zurueckgegeben, ob das Neuron in diesem Schritt gespiked hat
 
-bitvector = np.ones(shape=(N_PRE,N_POST), dtype=bool)
-weight_matrix = np.full(shape=(N_PRE, N_POST), fill_value=WEIGHT_MAX, dtype=np.int64)
+if __name__ == "__main__":
+    N_PRE, N_POST = 3, 1
 
-neuron = LIF(V_W, I_W,V_TH_RAW)
-for t in range(SIM_LEN):
-  output_current = int(synapse(bitvector, weight_matrix)[0])   #nur N_POST= 1 !!!
-  log = neuron.update(output_current)
-  print(f"t={t} " + " ".join(f"{k}={v}" for k, v in log.items()))
+    V_W, V_FRAC, V_SIGNED = 18, 10, True
+    I_W, I_FRAC, I_SIGNED = 18, 10, True
+    W_W, W_FRAC = 8, 7
+    #V_TH_RAW = 1 << V_FRAC   # das waere korrekt 1.0 in Fixed Point, aber die Dynamik ist langweilig
+    #da LIF Neuron mit dieser Schwelle schon im naechsten Zeitschritt feuert, deswegen checke ich Neuron Dynamik
+    # mit Groesseren Threshold, zB 1 << 14 (UEBERGANGSLOESUNG!!!!!!!)
+    V_TH_RAW = 1 << 14
+
+    WEIGHT_MAX = 2**(W_W-1)-1
+    I_MIN, I_MAX = sat_limits(I_W, I_SIGNED)
+
+    FORMAT_SHIFT = I_FRAC - W_FRAC # Ausrichtung von Q.1.7 auf Q8.10
+
+    # SIMULATION, 20 zeitschritte test um neural dynamics mit fpga impl zu vergleichen
+    SIM_LEN = 20
+
+    bitvector = np.ones(shape=(N_PRE,N_POST), dtype=bool)
+    weight_matrix = np.full(shape=(N_PRE, N_POST), fill_value=WEIGHT_MAX, dtype=np.int64)
+
+    neuron = LIF(V_W, V_SIGNED, I_W, I_SIGNED, V_TH_RAW)
+     
+    detailed_output = True
+    for t in range(SIM_LEN):
+      output_current = int(synapse(bitvector, weight_matrix)[0])   #nur N_POST= 1 !!!
+      log = neuron.update(output_current, I_MIN, I_MAX,detailed_output)
+      print(f"t={t} " + " ".join(f"{k}={v}" for k, v in log.items()))

@@ -1,5 +1,6 @@
 
 import numpy as np
+import math
 
 def normalization(decay_mem, decay_syn):
     #Paper: "and K is a multiplicative constant chosen so that the maximum value of the kernel is 1"
