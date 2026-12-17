@@ -42,7 +42,7 @@ In this time I would like to accomplish following goals:
 [Presentation in .pdf](./project_diary/meetings/meeting1.pdf)
 </details>
 
-
+<details>
 <summary><b>2. Meeting: 3. Dezember 2026</b></summary>
 
 <br>
@@ -52,6 +52,18 @@ In this time I would like to accomplish following goals:
 </a>
 
 [Presentation in .pdf](./project_diary/meetings/meeting2.pdf)
+</details>
+
+<summary><b>3. Meeting: 17. Dezember 2026</b></summary>
+
+<br>
+
+<a href="./project_diary/meetings/meeting3.pdf">
+  <img src="./project_diary/meetings/meeting3.gif" alt="Meeting Slides" width="400">
+</a>
+
+[Presentation in .pdf](./project_diary/meetings/meeting3.pdf)
+
 
 ### Roadmap:
 #### Phase 1: 4-to-1 prototype 
